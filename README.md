@@ -200,7 +200,7 @@ I build data-driven solutions covering:
 
 ---
 ## 💾🧱 Databricks Academy Badges
-**4 verified credentials · Issued by Databricks Academy**
+**5 verified credentials · Issued by Databricks Academy**
 
 <p align="left">
 <a href="https://www.credential.net/5beb1d94-e745-4284-975b-0483defa4559">
@@ -218,10 +218,15 @@ I build data-driven solutions covering:
        width="160"
        alt="Knowledge Badge - Build Data Pipelines with Lakeflow Spark Declarative Pipelines">
 </a>
+<a href="https://www.credential.net/11c0746c-25ef-4b89-9277-9ebbf88a4d73">
+  <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/201993086"
+       width="160"
+       alt="Knowledge Badge - DevOps Essentials for Data Engineering">
+</a>
 </p>
 
 <p align="left">
-<a href="https://www.credential.net/profile/supernovasurfersolutions/wallet"><img src="https://img.shields.io/badge/All_4_Databricks_Credentials-View_Wallet-FF3621?style=for-the-badge&logo=databricks&logoColor=white" alt="All 4 Databricks credentials: view the credential wallet"></a>
+<a href="https://www.credential.net/profile/supernovasurfersolutions/wallet"><img src="https://img.shields.io/badge/All_5_Databricks_Credentials-View_Wallet-FF3621?style=for-the-badge&logo=databricks&logoColor=white" alt="All 5 Databricks credentials: view the credential wallet"></a>
 </p>
 
 ---
