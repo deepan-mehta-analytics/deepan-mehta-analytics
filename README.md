@@ -317,12 +317,12 @@ Built a production-grade ETL pipeline using **Medallion architecture (Bronze/Sil
 
 Orchestrated via a self-hosted Apache Airflow DAG (**9 independently retryable tasks**) alongside the existing GitHub Actions cron, syncing into a partitioned/clustered BigQuery cloud warehouse — **live-verified end-to-end**, with watermark-based **incremental load** (insert-only CDC) now replacing full-dataset reprocessing on every run.
 
-Runs end to end on the real Superstore dataset (**9,994 rows**) in about **617 ms**, with 90 tests at v1.0.0. **v1.2.2** adds a FastAPI query layer published to GHCR as a Docker image.
+Runs end to end on the real Superstore dataset (**9,994 rows**) in about **617 ms**, with **160 tests** in CI (90 at v1.0.0). **v1.2.2** adds a FastAPI query layer published to GHCR as a Docker image.
 
 </td>
 <td valign="top">
 
-• Python<br>• Pandas<br>• DuckDB<br>• **Apache Airflow**<br>• **Google BigQuery**<br>• Docker<br>• GitHub Actions
+• Python<br>• Pandas<br>• DuckDB<br>• **Apache Airflow**<br>• **Google BigQuery**<br>• FastAPI<br>• Docker<br>• GHCR<br>• GitHub Actions
 
 </td>
 </tr>
