@@ -387,7 +387,7 @@ The agent was published to **Claude through a Snowflake-managed MCP server** ove
 <tr>
 <td valign="top">
 
-🚲 [Bike Demand Prediction System](https://github.com/deepan-mehta-analytics/bike-demand-prediction)<br>`v1.7.0`<br>released
+🚲 [Bike Demand Prediction System](https://github.com/deepan-mehta-analytics/bike-demand-prediction)<br>`v1.9.0`<br>released
 
 </td>
 <td valign="top">
@@ -396,11 +396,11 @@ Built a **6-city live demand dashboard** integrating OpenWeather forecasts, GBFS
 
 Features **UC1 fleet rebalancing alerts and UC2 rider demand scores** across Seoul, London, NYC, DC, Paris, and Chicago.
 
-Began as an IBM Applied Data Science capstone and grew over six releases. City-native data (Seoul **35,063 rows**, Paris 17,539, Chicago 32,720); best model **R² 0.730 / RMSE 333.89 bikes/hr, a 39% gain over baseline**.
+Began as an IBM Applied Data Science capstone and grew over nine more releases. City-native data (Seoul **35,063 rows**, Paris 17,539, Chicago 32,720); best model **R² 0.730 / RMSE 333.89 bikes/hr, a 39% gain over baseline**.
 
 <details><summary>More</summary>
 
-**78 tests / 120 assertions** run in CI, and the live station stream was moved from Dataflow to Cloud Run + Scheduler at **zero free-tier cost**.
+**170 tests** (164 unit, 6 browser-level) are enforced in CI, and the live station stream was moved from Dataflow to Cloud Run + Scheduler at **zero free-tier cost**.
 
 </details>
 
@@ -414,12 +414,12 @@ Began as an IBM Applied Data Science capstone and grew over six releases. City-n
 <tr>
 <td valign="top">
 
-⚙️ [Bike Demand ML System](https://github.com/deepan-mehta-analytics/bike-demand-ml-system)<br>`v4.5.0`<br>live
+⚙️ [Bike Demand ML System](https://github.com/deepan-mehta-analytics/bike-demand-ml-system)<br>`v4.6.0`<br>live
 
 </td>
 <td valign="top">
 
-**Production ML inference API** live on **GCP Cloud Run** (v4.5.0).
+**Production ML inference API** live on **GCP Cloud Run** (v4.6.0).
 
 Trains **6-city Random Forest models** (Seoul, London, NYC, DC, Paris, Chicago); models baked into Docker image at build time.
 
@@ -427,7 +427,7 @@ CI auto-publishes to GHCR + Artifact Registry and redeploys on merge via `gcloud
 
 <details><summary>More</summary>
 
-Weekly **Vertex AI** retraining with an **MLflow** registry and a **3% RMSE promotion gate** (switched off June 2026, portfolio mode). A data-quality gate dropping anomalous Paris 2022 data cut RMSE **23.30 → 20.51**. **66 pytest tests** in CI.
+Weekly **Vertex AI** retraining with an **MLflow** registry and a **3% RMSE promotion gate** (switched off June 2026, portfolio mode). A data-quality gate dropping anomalous Paris 2022 data cut RMSE **23.30 → 20.51**. **125 pytest tests** in CI.
 
 </details>
 
