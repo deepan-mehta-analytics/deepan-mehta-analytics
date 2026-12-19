@@ -398,6 +398,8 @@ Features **UC1 fleet rebalancing alerts and UC2 rider demand scores** across Seo
 
 Began as an IBM Applied Data Science capstone and grew over nine more releases. City-native data (Seoul **35,063 rows**, Paris 17,539, Chicago 32,720); best model **R² 0.730 / RMSE 333.89 bikes/hr, a 39% gain over baseline**.
 
+**Availability filters (v1.9.0):** riders filter stations by **Few bikes / Some / Plenty**, and operators see which will be **empty or full in 30 minutes**, with suggested bike moves.
+
 <details><summary>More</summary>
 
 **170 tests** (164 unit, 6 browser-level) are enforced in CI, and the live station stream was moved from Dataflow to Cloud Run + Scheduler at **zero free-tier cost**.
@@ -407,7 +409,7 @@ Began as an IBM Applied Data Science capstone and grew over nine more releases. 
 </td>
 <td valign="top">
 
-• **R**<br>• **Shiny**<br>• httr<br>• Leaflet<br>• GBFS<br>• FastAPI (backend)<br>• **Docker**<br>• GitHub Actions
+• **R**<br>• **Shiny**<br>• httr<br>• Leaflet<br>• GBFS<br>• FastAPI (backend)<br>• BigQuery<br>• **Docker**<br>• shinytest2<br>• GitHub Actions
 
 </td>
 </tr>
@@ -425,7 +427,11 @@ Trains **6-city Random Forest models** (Seoul, London, NYC, DC, Paris, Chicago);
 
 CI auto-publishes to GHCR + Artifact Registry and redeploys on merge via `gcloud run deploy`. **RMSE accuracy gates in CI**, cost-audit alerting via Slack, structured JSON logging → Cloud Logging, Prometheus `/metrics` endpoint.
 
+**Fitted to a 512 MiB instance (v4.5.1):** six models needing about 1.2 GB crashed the API on every prediction. Capping tree size cut them to **about 146 MB (38 MB compressed)**, with equal or better accuracy in 4 of 6 cities. Warm calls dropped from **3–8 s to about 0.3 s per city** at no extra cost, and a **CI size gate** stops them growing back.
+
 <details><summary>More</summary>
+
+**Weekly availability calibration (v4.6.0):** a scheduled job reads about **12.65M live station snapshots** from BigQuery and measures when stations are about to run empty, in the 4 cities with a live feed (NYC, DC, London, Chicago).
 
 Weekly **Vertex AI** retraining with an **MLflow** registry and a **3% RMSE promotion gate** (switched off June 2026, portfolio mode). A data-quality gate dropping anomalous Paris 2022 data cut RMSE **23.30 → 20.51**. **125 pytest tests** in CI.
 
@@ -434,7 +440,7 @@ Weekly **Vertex AI** retraining with an **MLflow** registry and a **3% RMSE prom
 </td>
 <td valign="top">
 
-• Python<br>• FastAPI<br>• scikit-learn<br>• Pydantic<br>• Docker<br>• **GCP Cloud Run**<br>• Prometheus<br>• GitHub Actions<br>• API Gateway + Cloud Armor *(production option)*
+• Python<br>• FastAPI<br>• scikit-learn<br>• Pydantic<br>• Docker<br>• **GCP Cloud Run**<br>• BigQuery<br>• Prometheus<br>• GitHub Actions<br>• API Gateway + Cloud Armor *(production option)*
 
 </td>
 </tr>
