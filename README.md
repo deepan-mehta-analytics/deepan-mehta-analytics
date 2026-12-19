@@ -396,7 +396,7 @@ Built a **6-city live demand dashboard** integrating OpenWeather forecasts, GBFS
 
 Features **UC1 fleet rebalancing alerts and UC2 rider demand scores** across Seoul, London, NYC, DC, Paris, and Chicago.
 
-Began as an IBM Applied Data Science capstone and grew over nine more releases. City-native data (Seoul **35,063 rows**, Paris 17,539, Chicago 32,720); best model **R² 0.730 / RMSE 333.89 bikes/hr, a 39% gain over baseline**.
+Began as an IBM Applied Data Science capstone and grew over nine more releases. City-native data (Seoul **35,063 rows**, Paris 17,539, Chicago 32,720); best R model (Random Forest) **RMSE 369.5 bikes/hr, a 33% gain over baseline**.
 
 **Availability filters (v1.9.0):** riders filter stations by **Few bikes / Some / Plenty**, and operators see which will be **empty or full in 30 minutes**, with suggested bike moves.
 
@@ -416,24 +416,26 @@ Began as an IBM Applied Data Science capstone and grew over nine more releases. 
 <tr>
 <td valign="top">
 
-⚙️ [Bike Demand ML System](https://github.com/deepan-mehta-analytics/bike-demand-ml-system)<br>`v4.6.0`<br>live
+⚙️ [Bike Demand ML System](https://github.com/deepan-mehta-analytics/bike-demand-ml-system)<br>`v4.6.1`<br>live
 
 </td>
 <td valign="top">
 
-**Production ML inference API** live on **GCP Cloud Run** (v4.6.0).
+**Production ML inference API** live on **GCP Cloud Run** (v4.6.1).
 
 Trains **6-city Random Forest models** (Seoul, London, NYC, DC, Paris, Chicago); models baked into Docker image at build time.
 
-CI auto-publishes to GHCR + Artifact Registry and redeploys on merge via `gcloud run deploy`. **RMSE accuracy gates in CI**, cost-audit alerting via Slack, structured JSON logging → Cloud Logging, Prometheus `/metrics` endpoint.
+CI auto-publishes to GHCR + Artifact Registry and redeploys on merge via `gcloud run deploy`. **RMSE accuracy gates in CI** must pass before any deploy; cost-audit alerting via Slack and email, structured JSON logging → Cloud Logging, Prometheus `/metrics` endpoint.
 
 **Fitted to a 512 MiB instance (v4.5.1):** six models needing about 1.2 GB crashed the API on every prediction. Capping tree size cut them to **about 146 MB (38 MB compressed)**, with equal or better accuracy in 4 of 6 cities. Warm calls dropped from **3–8 s to about 0.3 s per city** at no extra cost, and a **CI size gate** stops them growing back.
 
 <details><summary>More</summary>
 
+**Trained on live inputs only (v4.6.1, latest):** every model uses just the weather fields the live forecast supplies, and tests enforce it.
+
 **Weekly availability calibration (v4.6.0):** a scheduled job reads about **12.65M live station snapshots** from BigQuery and measures when stations are about to run empty, in the 4 cities with a live feed (NYC, DC, London, Chicago).
 
-Weekly **Vertex AI** retraining with an **MLflow** registry and a **3% RMSE promotion gate** (switched off June 2026, portfolio mode). A data-quality gate dropping anomalous Paris 2022 data cut RMSE **23.30 → 20.51**. **125 pytest tests** in CI.
+Weekly **Vertex AI** retraining with an **MLflow** registry and a **3% RMSE promotion gate** (switched off June 2026, portfolio mode). A data-quality gate leaves out Paris 2022 data whose rush hours were shifted. **132 pytest tests**, 127 of them run in CI.
 
 </details>
 
