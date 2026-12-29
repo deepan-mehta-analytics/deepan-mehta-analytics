@@ -18,6 +18,14 @@ Building end-to-end AI solutions across ETL, analytics, machine learning and AI 
 
 **Current Projects:**
 
+- 🎯 [Customer Loyalty Score App](https://github.com/deepan-mehta-analytics/customer-loyalty-score-showcase) — customer data platform for **BANKS and FINANCE COMPANIES (BFSI, NBFC)** on **Google Cloud**
+  - Tells a **bank which customers are ready for an offer today, and why**: 1,000,000 made-up customers scored in 54 seconds in **BigQuery** and **dbt** (Bronze → Silver → Gold)
+  - **Proves that every customer score arrived**: 42,906 of 42,906 confirmed in one automatic **Airflow** run, and 500 of 500 lost scores found and sent again
+  - **Live scoring** through **Pub/Sub**: a customer's new score reaches the marketing system 7.5 to 14 seconds after a search, in seven tests
+  - **10 dashboards** for marketing, product, the **bank** and the data team; each **bank's** daily run has its own **Google Cloud** account; alerts with repair steps, a person in charge and an email
+  - 545 tests on every change; the **banks**, the customers and the marketing system are simulated; the code is private, and a **live demonstration is available on request**
+  - **Next:** a consumer lender (NBFC) as the third client, with customer paths from the first click to the loan application; then a client whose app runs on **AWS**, building on **AWS** Clickstream Analytics
+
 - 🛡️ [Databricks Fraud Detection](https://github.com/deepan-mehta-analytics/databricks-fraud-detection) — **streaming fraud pipeline on the Databricks lakehouse**
   - **Auto Loader** replays 6M PaySim mobile-money transactions into a **Unity Catalog** medallion layout, with duplicate, late, schema-change and malformed-data scenarios each proven by SQL checks
   - A **Lakeflow declarative pipeline** of materialized views builds Silver with data-quality expectations, a quarantine shelf, duplicate removal and leak-free point-in-time velocity features
@@ -34,7 +42,7 @@ Building end-to-end AI solutions across ETL, analytics, machine learning and AI 
   - The whole stack is **infrastructure as code (AWS SAM)** with **encryption, concurrency, timeout and query-scan cost guardrails enforced by tests**
   - **Deployed and verified on AWS (Mumbai, v0.1.0)**: Athena's counts **matched the source on every check**, **job bookmarks** processed only new data, and the stack was **torn down the same day** at a **measured cost of about ₹3.33**
   - 221 tests in CI
-  - **Next:** **Apache Iceberg Silver tables** with schema evolution and a **verified data erasure across every layer** (built and tested, AWS run in progress), then streaming and Redshift
+  - **Next:** **Apache Iceberg Silver tables** with schema evolution and a **verified data erasure across every layer** (built and tested, **AWS** run in progress), then streaming and Redshift
 
 - 🏗️ [Sales Data Pipeline](https://github.com/deepan-mehta-analytics/sales-data-pipeline) — **production-grade Medallion (Bronze → Silver → Gold) ETL pipeline** with automated data quality gates, feature engineering, and an embedded **DuckDB** analytical store
   - Orchestrated via a self-hosted **Apache Airflow** DAG (9 independently retryable tasks) syncing into a partitioned/clustered **BigQuery** cloud warehouse, live-verified end-to-end against real GCP infrastructure
@@ -279,6 +287,39 @@ Unity Catalog groups, per-table grants, a row filter and column masks give **man
 <tr>
 <td valign="top">
 
+🎯 [Customer Loyalty Score App](https://github.com/deepan-mehta-analytics/customer-loyalty-score-showcase)<br>`v1.1.1`<br>released<br>(private code)
+
+</td>
+<td valign="top">
+
+Customer data platform for **BANKS and FINANCE COMPANIES (BFSI, NBFC)** on **Google Cloud**. It gives every customer a score from 0 to 100 that says how ready this customer is for an offer, sends the score to the **bank's** marketing system, and **proves, customer by customer, that it arrived**.
+
+Built on synthetic data with planted mistakes: two **banks** with **1,050,000 customers** and 10.5 million app events. Live events arrive through Pub/Sub and daily files through BigQuery loads; dbt builds Bronze, Silver and Gold, and an 11-step Airflow run for each bank scores, sends, checks and repairs.
+
+**1,000,000 customers scored in 54 seconds.** In one automatic daily run, **42,906 of 42,906 customer scores were confirmed**, and a repeated run sent **0 scores twice**. When 500 scores were lost on purpose, all 500 were found by customer number and sent again. A new score arrives 7.5 to 14 seconds after a customer's search, in seven tests.
+
+<details><summary>More</summary>
+
+**10 dashboards** for the marketing team, the product manager, the **bank** and the data team, in plain words. New scoring rules are tried on all customers **before anyone is affected**.
+
+**Safety and cost:** each **bank's** daily run has its own **Google Cloud** account and **cannot open the other bank's data**; hard daily query limits, cost checks before and after each run, and alerts with repair steps, a person in charge and an email. **545 tests on every change**, 21 more on real BigQuery.
+
+**Status: working demo (v1.1.1).** The banks, the customers and the marketing system are simulated, because real customer data needs an agreement with a bank. The code is private; a live demonstration is available on request.
+
+**Next:** a consumer lender (NBFC) as the third client, with customer paths from the first click to the loan application; then a client whose app runs on **AWS**, building on **AWS** Clickstream Analytics: its customer actions arrive as a file from Amazon S3. A live link between the two clouds is a *production option*.
+
+</details>
+
+</td>
+<td valign="top">
+
+• Python<br>• SQL<br>• **Google Cloud**<br>• **BigQuery**<br>• **Pub/Sub**<br>• **dbt**<br>• **Apache Airflow**<br>• **PostgreSQL**<br>• FastAPI<br>• JavaScript<br>• Polars<br>• NumPy<br>• Docker Compose<br>• pytest<br>• GitHub Actions<br>• Amazon S3 *(planned)*<br>• Managed Airflow, PostgreSQL and Terraform *(production options)*
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
 🖱️ [AWS Clickstream Analytics](https://github.com/deepan-mehta-analytics/aws-clickstream-analytics)<br>`v0.1.0`<br>in progress
 
 </td>
@@ -286,7 +327,7 @@ Unity Catalog groups, per-table grants, a row filter and column masks give **man
 
 **Serverless clickstream analytics lake on AWS** that turns raw web clicks into answers a retailer can act on: daily traffic, browse-depth funnel, and which products make visitors leave. Built on **real data** (165,474 clicks, 24,026 visits from an online clothing shop).
 
-A serverless Lambda ingest verifies every file (MD5 checksum, retry budget) and lands it by month in S3 Bronze; an AWS Glue PySpark job with job bookmarks builds Silver (hard quality rules **quarantine bad rows with a reason, never silently drop them**) and a Gold star schema with **rerun-safe (idempotent) writes**; 13 Glue Catalog tables with partition projection serve Athena.
+A serverless Lambda ingest verifies every file (MD5 checksum, retry budget) and lands it by month in S3 Bronze; an **AWS** Glue PySpark job with job bookmarks builds Silver (hard quality rules **quarantine bad rows with a reason, never silently drop them**) and a Gold star schema with **rerun-safe (idempotent) writes**; 13 Glue Catalog tables with partition projection serve Athena.
 
 The entire stack is **infrastructure as code (AWS SAM + CloudFormation)** with **enterprise guardrails enforced in CI**: private encrypted buckets, reserved concurrency, job timeouts and an Athena 1 GB scan cutoff.
 
@@ -296,14 +337,14 @@ The entire stack is **infrastructure as code (AWS SAM + CloudFormation)** with *
 
 **Status: core lake deployed and verified on AWS Mumbai (v0.1.0)** through a reviewed CloudFormation change set: Glue runs of about 2.5 minutes each, Athena counts **matched the source on all 4 checks**, the second run read only the new month (job bookmarks), and a verified teardown left nothing running. **Measured AWS bill for the run: about ₹3.33**, against a ₹12 estimate.
 
-**In progress: Apache Iceberg v2 Silver tables** written by Glue and created by Athena, with schema evolution without rewriting data and **one visit erased from Bronze, Silver and Gold** so time travel can no longer reach it (built and tested in CI with 221 tests, AWS run in progress). Then Kinesis/Firehose streaming and Redshift Serverless.
+**In progress: Apache Iceberg v2 Silver tables** written by Glue and created by Athena, with schema evolution without rewriting data and **one visit erased from Bronze, Silver and Gold** so time travel can no longer reach it (built and tested in CI with 221 tests, **AWS** run in progress). Then Kinesis/Firehose streaming and Redshift Serverless.
 
 </details>
 
 </td>
 <td valign="top">
 
-• Python<br>• **PySpark**<br>• **AWS Lambda**<br>• **Amazon S3**<br>• **AWS Glue**<br>• **Glue Data Catalog**<br>• **Amazon Athena**<br>• **Apache Iceberg**<br>• **AWS SAM / CloudFormation**<br>• Parquet<br>• DuckDB<br>• pytest<br>• GitHub Actions<br>• KMS · AWS Organizations *(production options)*
+• Python<br>• **PySpark**<br>• **AWS Lambda**<br>• **Amazon S3**<br>• **AWS Glue**<br>• **Glue Data Catalog**<br>• **Amazon Athena**<br>• **Apache Iceberg**<br>• **AWS SAM / CloudFormation**<br>• Parquet<br>• DuckDB<br>• pytest<br>• GitHub Actions<br>• KMS · **AWS** Organizations *(production options)*
 
 </td>
 </tr>
