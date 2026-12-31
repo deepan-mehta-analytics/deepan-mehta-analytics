@@ -34,8 +34,8 @@ Building end-to-end AI solutions across ETL, analytics, machine learning and AI 
   - Two [**AI/BI dashboards**](https://github.com/deepan-mehta-analytics/databricks-fraud-detection#-dashboard-demos-animated-and-screenshots) generated from Python monitor the model's live results, data freshness and job health from **system tables**, each viewer's own access rules applied, with one colour theme, sliders, click-to-filter and drill-through
   - **Alerting emails** from job notifications and two SQL-alert health checks run by the job tell engineers when a run fails or data falls behind, worded so nobody mistakes them for fraud news
   - Jobs, pipeline, dashboards and alerts deployed as code via **Databricks Asset Bundles**; every layer follows the deploy target, proven on a throwaway second target from the **Databricks CLI**
-  - **Verified end to end on Databricks Free Edition (v0.6.1)**, 260 tests in CI
-  - **Next:** Bronze moves into the **Lakeflow pipeline** (v0.7.0), then **model monitoring** with drift-triggered retraining (v0.8.0)
+  - **Verified end to end on Databricks Free Edition (v0.6.2)**, 260 tests in CI
+  - **Next:** a **fraud investigation desk** (v0.7.0), where an AI agent built with **LangGraph** prepares each case and a reviewer decides (private code, shown in a live demonstration on request); then Bronze moves into the **Lakeflow pipeline** (v0.8.0) and **model monitoring** follows (v0.9.0)
 
 - 🖱️ [AWS Clickstream Analytics](https://github.com/deepan-mehta-analytics/aws-clickstream-analytics) — **serverless clickstream analytics lake on AWS** turning **165,474 real web clicks** into product and funnel insight
   - **Lambda ingest → S3 Bronze/Silver/Gold → AWS Glue (PySpark) → Glue Data Catalog → Athena**, with **quality gates that quarantine bad rows instead of dropping them** and a **Gold star schema** for BI
@@ -246,7 +246,7 @@ I build data-driven solutions covering:
 <tr>
 <td valign="top">
 
-🛡️ [Databricks Fraud Detection](https://github.com/deepan-mehta-analytics/databricks-fraud-detection)<br>`v0.6.1`<br>in progress
+🛡️ [Databricks Fraud Detection](https://github.com/deepan-mehta-analytics/databricks-fraud-detection)<br>`v0.6.2`<br>in progress
 
 </td>
 <td valign="top">
@@ -271,9 +271,11 @@ Unity Catalog groups, per-table grants, a row filter and column masks give **man
 
 **Alerting (v0.6.0):** the job emails the deploying engineer when a run fails or passes 30 minutes, and two SQL-alert health checks (stages behind, rejected rows) end every run with Run if: All done, emailing "System health check" messages that open by saying no payment needs review; a run made to fail on purpose **still ran both checks and sent its failure email**, with no data moved. **251 tests in CI, total cost ₹0.**
 
-**Location from the bundle (v0.6.1, latest):** every layer reads its catalog and schema from the deploy target, guarded in CI; a throwaway second target, deployed, run and destroyed from the Databricks CLI, built every layer in its own schema while the real data stayed identical.
+**Location from the bundle (v0.6.1):** every layer reads its catalog and schema from the deploy target, guarded in CI; a throwaway second target, deployed, run and destroyed from the Databricks CLI, built every layer in its own schema while the real data stayed identical.
 
-**Next:** Bronze into the Lakeflow pipeline (v0.7.0), model monitoring with drift-triggered retraining (v0.8.0), then a live demo window (v1.0.0).
+**Licence (v0.6.2, latest):** all rights reserved; the code published here stays readable, and new code continues in a private repository.
+
+**Next:** a fraud investigation desk with a LangGraph agent and a reviewer who decides (v0.7.0), Bronze into the Lakeflow pipeline (v0.8.0), model monitoring (v0.9.0), then a live demo window (v1.0.0).
 
 </details>
 
@@ -574,7 +576,7 @@ Compares TF-IDF + classical ML (**94.4% accuracy, 0.93 macro F1** — selected) 
 
 ## 📊 Architecture: Databricks Fraud Detection — Current & Roadmap
 
-<!-- Simplified from the databricks-fraud-detection README (Architecture + Roadmap), synced at v0.6.1. Re-sync on each release. -->
+<!-- Simplified from the databricks-fraud-detection README (Architecture + Roadmap), synced at v0.6.2. Re-sync on each release. -->
 
 A streaming fraud pipeline on the Databricks lakehouse: hourly mobile-money payments flow through a Unity Catalog medallion layout, get scored by a registered model, and become reviewable alerts, with monitoring, alerting emails and governance built in.
 
@@ -610,8 +612,12 @@ flowchart TD
         EM["Alerting emails<br/>job failures<br/>2 health checks"]
     end
 
+    subgraph Desk["🕵️ Fraud desk 🔜"]
+        AG["LangGraph agent<br/>reviewer decides<br/>planned: v0.7.0"]
+    end
+
     subgraph Drift["📈 Model monitoring 🔜"]
-        DR["Drift detection<br/>auto-retraining<br/>planned: v0.8.0"]
+        DR["Drift detection<br/>model health<br/>planned: v0.9.0"]
     end
 
     subgraph Demo["🚀 Live demo 🔜"]
@@ -630,11 +636,12 @@ flowchart TD
     AL --> EM
     GOV -.-> AL
     GOV -.-> DASH
-    Mon --> Drift
+    Mon --> Desk
+    Desk --> Drift
     Drift --> Demo
 ```
 
-*Deployed as code via Databricks Asset Bundles · verified end to end on Databricks Free Edition (v0.6.1) · 260 tests in CI.*
+*Deployed as code via Databricks Asset Bundles · verified end to end on Databricks Free Edition (v0.6.2) · 260 tests in CI.*
 
 ---
 
